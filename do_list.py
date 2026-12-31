@@ -1,5 +1,6 @@
 import customtkinter
 import datetime
+import random
 
 #main window
 app = customtkinter.CTk(fg_color='#FAF9F5')
@@ -42,6 +43,12 @@ exit_button = customtkinter.CTkButton(
 
 exit_button.grid(row=2, column=0, padx=20, pady=20, sticky='se')
 
+#func for add button
+def add_open():
+    add.grid_remove()
+    task_entry.grid(row=1, column=0, padx=20, pady=20, sticky='nw')
+    start_animation()
+
 #task add
 add = customtkinter.CTkButton(app,
                                text='+ task',
@@ -49,9 +56,49 @@ add = customtkinter.CTkButton(app,
                                hover_color='#B85E42',
                                text_color='white',
                                height=35,
-                               width=200)
+                               width=200,
+                               command=add_open)
 add.grid(row=1, column=0, padx=20, pady=20, sticky='nw')
 
+#phrases for entry 
+phrases = [
+'do it!',
+    'Make it happen!',
+    'You\'re insane!',
+    'go for it!',
+    'You got this!',
+    'Just start!',]
 
+phrase = random.choice(phrases)
+
+current_phrase = ""
+phrase_index = 0
+
+#func for words
+def phrase_words():
+    global current_phrase
+    global phrase_index
+    if phrase_index < len(phrase):
+        current_phrase += phrase[phrase_index]
+        phrase_index += 1
+        print(current_phrase)
+        task_entry.configure(placeholder_text=current_phrase)
+        app.after(200, phrase_words)
+
+#func for starting the word-by-word animation
+def start_animation():
+    global phrase
+    global current_phrase
+    global phrase_index
+
+    phrase = random.choice(phrases)
+    current_phrase = ''
+    phrase_index = 0
+    phrase_words()
+
+#task entry 
+task_entry = customtkinter.CTkEntry(app,
+                                    height=35,
+                                    width=200)
 
 app.mainloop()
