@@ -18,7 +18,6 @@ entry.pack()
 
 def add_task():
     task = entry.get()
-    print(task)
 
 
 button = customtkinter.CTkButton(
@@ -32,6 +31,6 @@ button.pack(pady=15)
 
 
 with open('tasks.json', 'w') as file:
-    pass
+    json.dump
 
 window.mainloop()
