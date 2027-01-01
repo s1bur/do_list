@@ -1,6 +1,8 @@
 import customtkinter
 import datetime
-from animations import start_animation
+from animations import start_animation, stop_animation
+
+tasks = []
 
 #main window
 def create_window():
@@ -53,6 +55,8 @@ def add_entry(app):
     task_entry = customtkinter.CTkEntry(app,
                                     height=35,
                                     width=200)
+    task_entry.bind('<Button-1>', lambda event: stop_animation(app, task_entry))
+    task_entry.bind('<Return>', lambda event: add_task(task_entry, app))
     return task_entry
 
 #add button
@@ -72,3 +76,10 @@ def create_add(app, task_entry):
                                command=lambda: add_open(app, add, task_entry))
     
     add.grid(row=1, column=0, padx=20, pady=20, sticky='nw')
+
+#task add and cancel buttons 
+def add_task(task_entry, app):
+    task = task_entry.get()
+    if task.strip():
+        tasks.append(task)
+        task_entry.delete(0, 'end')
